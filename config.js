@@ -76,8 +76,7 @@ const THEME = {
    e.g. "catchthatsmile" if your dashboard is catchthatsmile.goatcounter.com.
    Leave it empty ("") to switch tracking off. */
 const TRACKING = {
-  goatcounterCode: "<script data-goatcounter="https://colenigeiger.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>"
+  goatcounterCode: "colenigeiger"
 };
 
 window.CONFIG = { CONTENT, END_MESSAGE, SETTINGS, THEME, TRACKING };

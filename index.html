@@ -109,7 +109,7 @@ button:focus-visible,a:focus-visible,.face:focus-visible{outline:3px solid var(-
   <section class="screen" id="game" aria-label="Game">
     <div class="hud">
       <div class="pill"><b id="score">0</b><span id="t-points"></span></div>
-      <div class="pill time"><b id="time">60</b><span id="t-seconds"></span></div>
+      <div class="pill time"><b id="time">45</b><span id="t-seconds"></span></div>
     </div>
     <div id="play"></div>
   </section>
@@ -364,8 +364,16 @@ const SFX = {
 };
 
 // ---------- tracking (GoatCounter, no cookies, no names sent) ----------
+// Link tag: add &from=CODE to a link (e.g. from=r01 or from=test) to tell recipients
+// and your own tests apart. Only the code is sent, never the name.
+function readFrom(){
+  let f = '';
+  try { const q = new URLSearchParams(location.search); f = q.get('from') || q.get('utm_source') || q.get('ref') || ''; } catch(e) {}
+  return f.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30);
+}
+const FROM = readFrom();
 function track(name, title){
-  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: title || name, event: true }); } catch(e) {}
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: title || name, event: true, referrer: FROM || undefined }); } catch(e) {}
 }
 if (TRACKING && TRACKING.goatcounterCode) {
   window.goatcounter = { no_onload: true };
@@ -373,7 +381,7 @@ if (TRACKING && TRACKING.goatcounterCode) {
   gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
   gc.setAttribute('data-goatcounter', 'https://' + TRACKING.goatcounterCode + '.goatcounter.com/count');
   gc.onload = () => {
-    try { window.goatcounter.count({ path: '/game', title: 'Game opened' }); } catch(e) {}
+    try { window.goatcounter.count({ path: '/game', title: 'Game opened', referrer: FROM || undefined }); } catch(e) {}
     if (NAME) track('personal-link', 'Opened from a personalised link');
   };
   document.head.appendChild(gc);
