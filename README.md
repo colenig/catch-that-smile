@@ -2,7 +2,7 @@
 
 A 45-second mobile game to lift your mood: tap the smiling faces, avoid the grumpy ones, leave the neutral ones alone.
 
-**[Play the game](https://YOUR-USERNAME.github.io/catch-that-smile/)**
+**[Play the game](https://colenig.github.io/catch-that-smile/)**
 
 ## Why
 Inspired by research on attention training: repeatedly spotting a smile among neutral or unhappy faces can gently train attention towards positive signals. A playful version, with cozy kawaii characters, heart bursts and a mood check at the end.
