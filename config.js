@@ -37,6 +37,10 @@ const CONTENT = {
   thanks: "Thanks for answering!",
   playAgain: "Play again",
   home: "Home",
+  surprise: "Smiles are contagious!", // shown when the surprise starts
+  madeBy: "Made by", // bottom of the first and last screens
+  madeByName: "Nicole", // underlined on the first screen
+  sayHi: "Say hi on LinkedIn", // underlined link at the bottom of the last screen
   muteOn: "Mute sounds",
   muteOff: "Turn sounds on"
 };
@@ -47,6 +51,19 @@ const END_MESSAGE = {
   title: "Happy New Year!",
   body: "Wishing you a year full of smiles. Thanks for playing!",
   bodyWithName: "{name}, wishing you a year full of smiles. Thanks for playing!" // used when the link has a name
+};
+
+/* Your profile link, used on the first and last screens. Leave it empty ("") to hide both. */
+const CONTACT = {
+  url: "https://www.linkedin.com/in/nicole-geiger-10761438"
+};
+
+/* Surprise: after a number of smiles, every face on screen starts smiling for a few seconds */
+const SURPRISE = {
+  enabled: true,
+  everySmiles: 10, // smiles to catch before it starts (smiles caught during the surprise don't count)
+  seconds: 4,      // how long it lasts
+  fasterFaces: 1.6 // faces arrive this many times faster during the surprise (1 = no change)
 };
 
 /* Game settings */
@@ -79,4 +96,4 @@ const TRACKING = {
   goatcounterCode: "colenigeiger"
 };
 
-window.CONFIG = { CONTENT, END_MESSAGE, SETTINGS, THEME, TRACKING };
+window.CONFIG = { CONTENT, END_MESSAGE, SETTINGS, THEME, TRACKING, CONTACT, SURPRISE };

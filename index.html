@@ -46,6 +46,11 @@ button:focus-visible,a:focus-visible,.face:focus-visible{outline:3px solid var(-
 .primary:active{transform:translateY(3px);box-shadow:0 2px 0 #A8385A}
 .ghost{background:rgba(255,253,248,.7);color:var(--ink);font-weight:600;font-size:16px;padding:12px 26px;border-radius:999px;border:2px solid rgba(51,38,31,.25);min-height:48px}
 .linkbtn{background:none;color:var(--accent2);text-shadow:0 0 6px #fff,0 0 10px #fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:10px;min-height:44px}
+#app .credit{position:absolute;z-index:1;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));margin:0;display:flex;justify-content:center;align-items:center;gap:5px;color:var(--ink);font-size:15px;font-weight:600;pointer-events:none}
+.credit a{color:inherit;text-decoration:none;pointer-events:auto;min-height:44px;display:inline-flex;align-items:center;gap:5px}
+.credit u{font-weight:700;text-underline-offset:3px}
+#intro,#end{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
 .mute{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:0 3px 10px rgba(51,38,31,.12);display:grid;place-items:center;z-index:30}
 .mute svg{width:22px;height:22px}
 </style>
@@ -75,6 +80,7 @@ button:focus-visible,a:focus-visible,.face:focus-visible{outline:3px solid var(-
     <div class="demo" id="demo"></div>
     <button class="primary" id="startBtn"></button>
     <button class="linkbtn" id="scienceBtn"></button>
+    <p class="credit" id="credit1"><a id="madeByLink" target="_blank" rel="noopener"><span id="madeBy1"></span><u id="madeByName1"></u></a></p>
   </section>
 
   <style>
@@ -100,6 +106,13 @@ button:focus-visible,a:focus-visible,.face:focus-visible{outline:3px solid var(-
   .pill.time b{color:var(--accent2)}
   .pill span{font-size:13px;color:var(--soft)}
   #play{position:absolute;inset:0}
+  #partyShower{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  #partyMsg{position:absolute;left:12px;right:12px;top:76px;z-index:22;pointer-events:none;font-family:'Baloo 2','Nunito',sans-serif;font-weight:800;font-size:clamp(30px,9vw,40px);line-height:1.1;opacity:0;transform:scale(.6);transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .25s}
+  #partyMsg.on{opacity:1;transform:scale(1)}
+  #game{transition:background .4s}
+  #game.party{background:rgba(255,224,232,.75)}
+  .face.cheer{animation:cheer .45s ease}
+  @keyframes cheer{40%{transform:scale(1.25) rotate(-6deg)}70%{transform:scale(.95) rotate(4deg)}}
   .face{position:absolute;width:92px;height:92px;transform:scale(.3);opacity:0;transition:transform .28s cubic-bezier(.34,1.56,.64,1),opacity .25s;filter:drop-shadow(0 4px 8px rgba(90,62,51,.15));touch-action:manipulation}
   .face.show{transform:scale(1);opacity:1}
   .face.leave{transform:scale(.4);opacity:0}
@@ -122,7 +135,9 @@ button:focus-visible,a:focus-visible,.face:focus-visible{outline:3px solid var(-
       <div class="pill"><b id="score">0</b><span id="t-points"></span></div>
       <div class="pill time"><b id="time">45</b><span id="t-seconds"></span></div>
     </div>
+    <div id="partyShower" aria-hidden="true"></div>
     <div id="play"></div>
+    <div id="partyMsg" class="balloon" role="status"></div>
   </section>
 
   <style>
@@ -134,7 +149,7 @@ button:focus-visible,a:focus-visible,.face:focus-visible{outline:3px solid var(-
 .resfaces div:nth-child(2){width:72px;height:72px;animation-delay:.2s}.resfaces div:nth-child(3){animation-delay:.4s}
 .resfaces svg{width:100%;height:100%}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-  #results .msg{color:var(--soft);margin:6px 0 26px;max-width:320px}
+  #results .msg{color:var(--accent);font-weight:800;font-size:20px;line-height:1.3;margin:8px 0 24px;padding:10px 18px;max-width:340px;background:rgba(255,253,248,.94)}
   .mood{background:var(--card);border-radius:22px;padding:20px 18px 12px;width:100%;max-width:360px;box-shadow:0 6px 18px rgba(51,38,31,.1)}
   .mood p{font-weight:700;margin:0 0 14px}
   .mood .row{display:flex;gap:12px;justify-content:center}
@@ -164,7 +179,7 @@ button:focus-visible,a:focus-visible,.face:focus-visible{outline:3px solid var(-
   #end h2{font-size:clamp(44px,13vw,58px);margin-bottom:14px}
 #end .msg{background:rgba(255,253,248,.85);border-radius:16px;padding:10px 14px;color:var(--ink)!important}
 #shower{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-#end>*:not(#shower){position:relative;z-index:1}
+#end>*:not(#shower):not(.credit){position:relative;z-index:1}
 .fall{position:absolute;top:-30px;animation:fall linear forwards}
 @keyframes fall{0%{transform:translateY(0) rotate(-12deg);opacity:0}8%{opacity:1}100%{transform:translateY(calc(100dvh + 60px)) rotate(24deg);opacity:.9}}
   #end .msg{color:var(--soft);max-width:330px;margin:0 auto 28px}
@@ -179,7 +194,18 @@ button:focus-visible,a:focus-visible,.face:focus-visible{outline:3px solid var(-
       <button class="primary" id="againBtn"></button>
       <button class="ghost" id="homeBtn"></button>
     </div>
+    <p class="credit" id="credit2"><span id="madeByText"></span><span aria-hidden="true">·</span><a id="sayHiLink" target="_blank" rel="noopener"><u id="sayHiText"></u></a></p>
   </section>
+  <style>
+  @media (max-height:600px){
+    .screen{padding-top:10px;padding-bottom:10px}#intro,#end{padding-bottom:50px}
+    #intro h1{font-size:38px;margin-bottom:8px}#intro .rules{font-size:15px;margin-bottom:10px;padding:6px 12px;line-height:1.35}
+    .demo{margin-bottom:10px;padding:6px 10px}.demo .f{width:56px;height:56px}#intro .linkbtn{font-size:14px;padding:8px}
+    .resfaces{min-height:52px;margin-bottom:0}.resfaces div,.resfaces div:nth-child(2){width:48px;height:48px}
+    #results .big{font-size:62px}#results .msg{font-size:18px;margin:4px 0 12px;padding:6px 14px}
+    .mood{padding:12px 14px 4px}.yes,.no{width:60px;height:60px}#results .again{margin-top:12px}
+  }
+  </style>
 </div>
 
 <script src="config.js"></script>
@@ -256,7 +282,7 @@ function castFace(expr, who, size){
 </script>
 <script>
 {
-const { CONTENT, END_MESSAGE, SETTINGS, THEME, TRACKING } = window.CONFIG;
+const { CONTENT, END_MESSAGE, SETTINGS, THEME, TRACKING, CONTACT = {}, SURPRISE = {} } = window.CONFIG;
 
 const $ = id => document.getElementById(id);
 const rand = a => a[Math.floor(Math.random()*a.length)];
@@ -371,6 +397,7 @@ const SFX = {
   smile: () => SETTINGS.smileSound === 'chime' ? (tone(784, 1046, .32, .14), tone(1318, 0, .25, .05, 'sine', .06)) : giggle(),
   angry: () => tone(392, 262, .34, .09, 'triangle'),
   neutral: () => tone(520, 0, .09, .04, 'triangle'),
+  party: () => [659,784,988,1319].forEach((f,i) => tone(f, 0, .28, .09, 'sine', .1 + i*.08)),
   end: () => [523,659,784,1046].forEach((f,i) => tone(f, 0, .35, .1, 'sine', i*.12))
 };
 
@@ -424,7 +451,7 @@ const CLOUD = '<path d="M18 50 Q2 50 4 38 Q6 26 20 28 Q22 10 42 12 Q54 0 68 12 Q
 });
 const HEART = 'M12 21s-7-4.6-9.5-9C.8 8.6 2.6 4.5 6.5 4.5c2.2 0 3.7 1.2 5.5 3.2 1.8-2 3.3-3.2 5.5-3.2 3.9 0 5.7 4.1 4 7.5-2.5 4.4-9.5 9-9.5 9z';
 let showerT = null;
-function startShower(){
+function startShower(target = 'shower'){
   stopShower();
   const cols = ['#F49AB0','#F7CB4D','#9ED9BF','#F49AB0'];
   const drop = () => {
@@ -434,12 +461,12 @@ function startShower(){
     h.innerHTML = `<path d="${HEART}" fill="${rand(cols)}" stroke="#6B4A3A" stroke-width="1"/>`;
     h.style.width = size + 'px'; h.style.height = size + 'px'; h.style.left = rr(0, 95) + '%';
     h.style.animationDuration = rr(3, 5.5) + 's';
-    $('shower').appendChild(h); setTimeout(() => h.remove(), 6000);
+    $(target).appendChild(h); setTimeout(() => h.remove(), 6000);
   };
   for (let i = 0; i < 6; i++) setTimeout(drop, i * 120);
   showerT = setInterval(drop, 260);
 }
-function stopShower(){ clearInterval(showerT); showerT = null; $('shower').innerHTML = ''; }
+function stopShower(){ clearInterval(showerT); showerT = null; $('shower').innerHTML = ''; $('partyShower').innerHTML = ''; }
 
 // ---------- screens ----------
 function show(id){ if (id !== 'end') stopShower(); document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); $('muteBtn').style.display = (id === 'intro' || id === 'game') ? 'grid' : 'none'; }
@@ -450,10 +477,12 @@ $('science').addEventListener('click', e => { if (e.target.id === 'science') $('
 // ---------- game ----------
 const play = $('play');
 let score = 0, left = 0, running = false, tick = null, spawnT = null, live = new Set();
+let caught = 0, party = false, partyT = null; // surprise
 
 function startGame(){
   audio();
   track('round-start', 'Round started');
+  stopParty(); caught = 0;
   score = 0; left = SETTINGS.roundSeconds; running = true;
   $('score').textContent = 0; $('time').textContent = left;
   play.innerHTML = ''; live.clear();
@@ -464,9 +493,10 @@ function startGame(){
 const pace = () => 1 - left / SETTINGS.roundSeconds;
 function spawnLoop(){
   if (!running) return;
-  spawnT = setTimeout(() => { spawn(); spawnLoop(); }, rr(...SETTINGS.spawnEvery) * (1 - pace()*SETTINGS.speedUp));
+  spawnT = setTimeout(() => { spawn(); spawnLoop(); }, rr(...SETTINGS.spawnEvery) * (1 - pace()*SETTINGS.speedUp) / (party ? (SURPRISE.fasterFaces || 1) : 1));
 }
 function pick(){
+  if (party) return 'smiling';
   const m = SETTINGS.mix, tot = m.smiling + m.neutral + m.angry; let r = Math.random()*tot;
   if ((r -= m.smiling) < 0) return 'smiling';
   if ((r -= m.neutral) < 0) return 'neutral';
@@ -474,8 +504,10 @@ function pick(){
 }
 function spawn(){
   if (!running || live.size >= SETTINGS.maxFacesOnScreen) return;
-  const expr = pick(), el = document.createElement('div');
-  el.className = 'face'; el.innerHTML = faceSVG(expr);
+  const el = document.createElement('div');
+  let expr = pick();
+  const who = rand((THEME.characters && THEME.characters.length) ? THEME.characters : ARCH);
+  el.className = 'face'; el.innerHTML = faceSVG(expr, who);
   el.setAttribute('role','button'); el.tabIndex = 0;
   el.setAttribute('aria-label', expr === 'smiling' ? 'smiling face' : expr === 'angry' ? 'grumpy face' : 'neutral face');
   const W = play.clientWidth, H = play.clientHeight, S = W < 420 ? 80 : 92;
@@ -490,6 +522,13 @@ function spawn(){
   play.appendChild(el); live.add(el);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
   el._t = setTimeout(() => remove(el, 'leave'), rr(...SETTINGS.faceShowTime) * (1 - pace()*SETTINGS.speedUp));
+  el._cheer = () => { // the surprise turns this face into a smile
+    if (expr === 'smiling') return;
+    expr = 'smiling'; el.innerHTML = faceSVG(expr, who);
+    el.setAttribute('aria-label', 'smiling face');
+    el.classList.remove('gentle', 'cheer'); void el.offsetWidth; el.classList.add('cheer');
+    clearTimeout(el._t); el._t = setTimeout(() => remove(el, 'leave'), rr(1500, 2100));
+  };
   const hit = e => {
     if (e) e.preventDefault();
     if (!live.has(el)) return;
@@ -500,6 +539,7 @@ function spawn(){
       SFX.smile(); burst(cx, cy); floatTxt(cx, y, '+1', 'pos');
       if (SETTINGS.vibrateOnSmile && navigator.vibrate) { try { navigator.vibrate(25); } catch(err) {} }
       remove(el, 'pop');
+      if (!party && SURPRISE.enabled && ++caught % SURPRISE.everySmiles === 0) startParty();
     } else if (expr === 'angry') {
       clearTimeout(el._t);
       score = Math.max(0, score - 1); $('score').textContent = score;
@@ -514,6 +554,19 @@ function spawn(){
   };
   el.addEventListener('pointerdown', hit);
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') hit(e); });
+}
+function startParty(){
+  party = true;
+  track('surprise', 'Surprise: smiles are contagious');
+  $('partyMsg').textContent = CONTENT.surprise;
+  $('partyMsg').classList.add('on'); $('game').classList.add('party');
+  live.forEach(f => f._cheer());
+  startShower('partyShower'); SFX.party();
+  partyT = setTimeout(stopParty, SURPRISE.seconds * 1000);
+}
+function stopParty(){
+  clearTimeout(partyT); party = false; stopShower();
+  $('partyMsg').classList.remove('on'); $('game').classList.remove('party');
 }
 function remove(el, cls){
   if (!live.has(el)) return;
@@ -536,7 +589,7 @@ function floatTxt(x, y, txt, cls){
   play.appendChild(f); setTimeout(() => f.remove(), 750);
 }
 function endGame(){
-  running = false; clearInterval(tick); clearTimeout(spawnT);
+  running = false; clearInterval(tick); clearTimeout(spawnT); stopParty();
   live.forEach(el => remove(el, 'leave'));
   setTimeout(() => {
     $('finalScore').textContent = score;
@@ -567,6 +620,13 @@ $('continueBtn').addEventListener('click', () => { track('mood-skip', 'Mood: ski
 $('startBtn').addEventListener('click', startGame);
 $('againBtn').addEventListener('click', () => { track('play-again', 'Play again (end screen)'); startGame(); });
 $('againBtn2').addEventListener('click', () => { track('play-again', 'Play again (results screen)'); startGame(); });
+// ---------- profile links ----------
+if (CONTACT.url) {
+  $('madeBy1').textContent = CONTENT.madeBy; $('madeByName1').textContent = CONTENT.madeByName; $('madeByText').textContent = CONTENT.madeBy + ' ' + CONTENT.madeByName; $('sayHiText').textContent = CONTENT.sayHi;
+  $('madeByLink').href = CONTACT.url; $('sayHiLink').href = CONTACT.url;
+  $('madeByLink').addEventListener('click', () => track('linkedin-first-screen', 'LinkedIn: Made by Nicole (first screen)'));
+  $('sayHiLink').addEventListener('click', () => track('linkedin-last-screen', 'LinkedIn: Say hi (last screen)'));
+} else { $('credit1').hidden = true; $('credit2').hidden = true; }
 $('homeBtn').addEventListener('click', () => show('intro'));
 }
 </script>
